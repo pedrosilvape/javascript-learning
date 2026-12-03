@@ -140,3 +140,55 @@ O módulo `readline` permite receber informações digitadas pelo usuário diret
 - `createInterface()`: cria uma interface de entrada e saída.
 - `question()`: apresenta uma pergunta e recebe a resposta do usuário por meio de um callback.
 - `close()`: encerra a interface de leitura.
+
+### 8. Funções construtoras
+
+Funções construtoras são utilizadas para criar objetos a partir de uma estrutura previamente definida.
+
+Por convenção, seus nomes começam com letra maiúscula, utilizando PascalCase.
+
+- `new`: cria uma nova instância da função construtora.
+- `this`: faz referência ao objeto que está sendo criado.
+
+```javascript
+function Book(title, author) {
+  this.title = title;
+  this.author = author;
+
+  this.card = function () {
+    return `${this.title}, de ${this.author}`;
+  };
+}
+
+const book = new Book("Duna", "Frank Herbert");
+```
+
+### 9. Factory Functions
+
+São funções que retornam objetos, permitindo criar estruturas sem utilizar o operador `new`.
+
+```javascript
+function createBook(title, author) {
+  return { title, author };
+}
+
+const book = createBook("Duna", "Frank Herbert");
+```
+
+### 10. Parâmetros Rest e default
+
+**Rest:** permite receber uma quantidade variável de argumentos em uma função, reunindo-os em um array.
+
+```javascript
+function sum(...numbers) {
+  return numbers.reduce((total, number) => total + number, 0);
+}
+```
+
+**Default:** permite definir um valor padrão para um parâmetro caso nenhum argumento seja informado ou o valor recebido seja `undefined`.
+
+```javascript
+function greeting(name = "visitante") {
+  console.log(`Olá, ${name}!`);
+}
+```
