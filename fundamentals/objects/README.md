@@ -130,3 +130,49 @@ Converte uma string JSON em um objeto JavaScript.
 ```javascript
 const personData = JSON.parse(jsonData);
 ```
+
+### 9. Spread Operator
+
+O operador `...` permite copiar propriedades de um objeto para outro ou combinar diferentes objetos. Também pode ser utilizado para criar cópias de arrays e combiná-los.
+
+```javascript
+const person = {
+  name: "Pedro",
+  age: 20,
+};
+
+const updatedPerson = {
+  ...person,
+  career: "Desenvolvedor",
+};
+```
+
+### 10. Rest Operator
+
+O operador `...` também pode ser utilizado para reunir propriedades restantes de um objeto em uma nova variável, após a desestruturação.
+
+```javascript
+const { name, ...rest } = person;
+
+console.log(name);
+console.log(rest);
+```
+
+### 11. Destructuring
+
+Permite extrair propriedades de objetos e armazená-las diretamente em variáveis.
+
+```javascript
+const { name, age } = person;
+
+console.log(name, age);
+```
+
+Também pode ser utilizado diretamente nos parâmetros de funções:
+
+```javascript
+function greeting({ name, age }) {
+  console.log("Olá, " + name);
+  console.log(age);
+}
+```

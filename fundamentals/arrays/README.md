@@ -107,3 +107,30 @@ const doubledNumbers = numbers.map((number) => {
   return number * 2;
 });
 ```
+
+### 5. Spread Operator
+
+Permite expandir os elementos de um array, sendo útil para criar cópias ou combinar diferentes arrays.
+
+```javascript
+const fruits = ["Maçã", "Banana"];
+const moreFruits = ["Uva", "Morango"];
+
+const allFruits = [...fruits, ...moreFruits];
+```
+
+### 6. Rest Operator
+
+Permite reunir os elementos restantes de um array em uma nova variável durante a desestruturação.
+
+```javascript
+const [first, second, ...rest] = allFruits;
+```
+
+### 7. Destructuring
+
+Permite extrair elementos de um array e atribuí-los diretamente a variáveis, respeitando a posição de cada elemento.
+
+```javascript
+const [first, second] = fruits;
+```
