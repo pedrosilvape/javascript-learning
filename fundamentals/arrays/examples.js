@@ -92,3 +92,20 @@ const incompleteTasks = tasks.filter((task, index) => {
 });
 
 console.log("Tarefas pendentes:", incompleteTasks);
+
+// ==========================================================
+
+// 1. Destructuring em arrays
+const languages = ["JavaScript", "Python", "Java"];
+const [language1, language2, language3] = languages;
+
+// 2. Spread operator com arrays
+const moreFruits = ["Uva", "Morango", "Kiwi"];
+const allFruits = [...fruits, ...moreFruits];
+console.log(allFruits);
+
+// 3. Rest operator em arrays
+const [first, second, ...remainingFruits] = allFruits;
+console.log(first);
+console.log(second);
+console.log(remainingFruits);

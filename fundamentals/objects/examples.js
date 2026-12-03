@@ -79,3 +79,49 @@ console.log("Objeto convertido em JSON: " + personJSON);
 // 12. Convertendo JSON em objeto
 const personObject = JSON.parse(personJSON);
 console.log("Nome recuperado do JSON: " + personObject.name);
+
+// ==========================================================
+
+// 1. Destructuring em objetos
+const person = {
+  name: "Pedro Silva",
+  age: 21,
+  email: "pedro@example.com",
+};
+
+const { name, age, email } = person;
+
+// 2. Spread operator com objetos
+const personName = {
+  name: "Pedro",
+};
+
+const personAge = {
+  age: 20,
+};
+
+const completedPerson = {
+  ...personName,
+  ...personAge,
+};
+console.log(completedPerson);
+
+// 3. Destructuring em parâmetros de função
+const book = {
+  title: "A Revolução dos Bichos",
+  author: "George Orwell",
+};
+
+function describeBook({ title, author }) {
+  return `O livro ${title} foi escrito por ${author}.`;
+}
+console.log(describeBook(book));
+
+// 4. Atualizando objetos com spread
+const bookUpdated = {
+  ...book,
+  author: "George Orwell",
+  edition: 2,
+};
+console.log(book);
+console.log(bookUpdated);
