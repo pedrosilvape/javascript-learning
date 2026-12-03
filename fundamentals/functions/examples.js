@@ -71,3 +71,52 @@ function askQuestion(question, correctAnswer, userAnswer) {
   }
 }
 askQuestion("Qual é a capital do Brasil?", "Brasília", "Brasília");
+
+// ==========================================================
+
+// 1. Rest operator em função
+function sumNumbers(...numbers) {
+  let sum = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+
+  return sum;
+}
+
+console.log(sumNumbers(1, 2, 3, 4));
+
+// 2. Parâmetro default
+function greeting(name = "visitante") {
+  console.log(`Olá, ${name}!`);
+}
+
+greeting();
+
+// 3. Função construtora
+function Book(title, author) {
+  this.title = title;
+  this.author = author;
+
+  this.card = function () {
+    return `${this.title}, de ${this.author}`;
+  };
+}
+
+const book = new Book("O Guia do Mochileiro das Galáxias", "Douglas Adams");
+
+console.log(book.title);
+console.log(book.card());
+
+// 4. Factory Function
+function createBook(title, author) {
+  return {
+    title,
+    author,
+  };
+}
+
+const book2 = createBook("Duna", "Frank Herbert");
+
+console.log(book2);
