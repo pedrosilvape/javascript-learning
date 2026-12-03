@@ -57,11 +57,3 @@ O Node.js possui dois sistemas de módulos:
 | `exports`        | `export`   |
 
 O material estudado utiliza ES Modules, com `import` e `export`.
-
-## Objetivos
-
-- Compreender a importância da modularização.
-- Dividir funcionalidades entre diferentes arquivos.
-- Exportar e importar funções.
-- Conhecer os sistemas CommonJS e ES Modules.
-- Configurar projetos Node.js utilizando npm.
