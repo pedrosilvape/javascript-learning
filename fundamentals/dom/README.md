@@ -50,3 +50,64 @@ button.addEventListener("click", () => {
   console.log("Botão clicado!");
 });
 ```
+
+## Atributos
+
+Os métodos de atributos permitem consultar, adicionar, modificar e remover atributos de elementos HTML.
+
+- **`getAttribute()`:** retorna o valor de um atributo.
+- **`setAttribute()`:** adiciona um atributo ou modifica seu valor.
+- **`hasAttribute()`:** verifica se um atributo existe.
+- **`removeAttribute()`:** remove um atributo do elemento.
+
+### Exemplo
+
+```javascript
+const input = document.querySelector("input");
+
+input.getAttribute("placeholder");
+input.setAttribute("placeholder", "Digite seu nome");
+input.hasAttribute("required");
+input.removeAttribute("required");
+```
+
+## Classes CSS
+
+A propriedade **`classList`** permite manipular as classes CSS de um elemento HTML.
+
+- **`add()`:** adiciona uma ou mais classes.
+- **`remove()`:** remove uma ou mais classes.
+- **`toggle()`:** adiciona uma classe caso não exista ou remove caso já exista.
+- **`contains()`:** verifica se uma classe está presente no elemento.
+
+### Exemplo
+
+```javascript
+const box = document.querySelector(".box");
+
+box.classList.add("active");
+box.classList.remove("active");
+box.classList.toggle("visible");
+box.classList.contains("visible");
+```
+
+## Áudio
+
+O objeto **`Audio`** permite controlar a reprodução de arquivos de áudio por meio do JavaScript.
+
+- **`play()`:** inicia a reprodução do áudio.
+- **`pause()`:** pausa a reprodução do áudio.
+- **`currentTime`:** consulta ou altera o momento atual da reprodução, em segundos.
+- **`volume`:** consulta ou altera o volume, com valores entre `0` e `1`.
+
+### Exemplo
+
+```javascript
+const audio = new Audio("./audio/music.mp3");
+
+audio.play();
+audio.pause();
+
+audio.currentTime = 10;
+audio.volume = 0.5;
+```
