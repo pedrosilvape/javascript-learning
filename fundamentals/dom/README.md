@@ -111,3 +111,42 @@ audio.pause();
 audio.currentTime = 10;
 audio.volume = 0.5;
 ```
+
+## Temporizadores
+
+Os métodos `setInterval()` e `clearInterval()` permitem executar e interromper uma função em intervalos de tempo definidos.
+
+- **`setInterval()`:** executa uma função repetidamente após intervalos de tempo definidos, em milissegundos.
+- **`clearInterval()`:** interrompe a execução de um intervalo criado com `setInterval()`.
+
+### Exemplo
+
+```javascript
+const interval = setInterval(() => {
+  console.log("Executando a cada segundo");
+}, 1000);
+
+// Interrompe o intervalo
+clearInterval(interval);
+```
+
+## Navegação entre elementos
+
+As propriedades de navegação permitem acessar elementos relacionados dentro da estrutura do DOM.
+
+- **`parentNode`:** retorna o nó pai do elemento.
+- **`childNodes`:** retorna uma coleção com todos os nós filhos, incluindo textos e comentários.
+- **`nextElementSibling`:** retorna o próximo elemento irmão.
+- **`previousElementSibling`:** retorna o elemento irmão anterior.
+
+### Exemplo
+
+```javascript
+const element = document.querySelector(".item");
+
+const parent = element.parentNode;
+const children = parent.childNodes;
+
+const nextElement = element.nextElementSibling;
+const previousElement = element.previousElementSibling;
+```
