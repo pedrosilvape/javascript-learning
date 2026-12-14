@@ -150,3 +150,31 @@ const children = parent.childNodes;
 const nextElement = element.nextElementSibling;
 const previousElement = element.previousElementSibling;
 ```
+
+## Armazenamento no navegador
+
+O navegador oferece mecanismos de armazenamento que permitem guardar informações no lado do cliente, possibilitando que os dados sejam acessados posteriormente pelo JavaScript.
+
+### LocalStorage
+
+O `localStorage` permite armazenar dados de forma persistente, sem prazo de expiração definido. As informações permanecem disponíveis mesmo após fechar e reabrir o navegador.
+
+- **Definição:** mecanismo de armazenamento associado à origem da página, com persistência entre sessões.
+- **O que é adequado armazenar?** Preferências do usuário, configurações, temas e listas de tarefas.
+- **Segurança:** não armazenar senhas, tokens sensíveis ou informações confidenciais, pois os dados podem ser acessados por scripts executados na mesma origem.
+
+### SessionStorage
+
+O `sessionStorage` permite armazenar dados temporariamente durante uma sessão de navegação. As informações permanecem disponíveis mesmo após atualizar a página, mas são removidas ao encerrar a sessão da aba.
+
+- **Definição:** mecanismo de armazenamento associado à origem e à aba do navegador.
+- **O que é adequado armazenar?** Dados temporários, informações de formulários e etapas de navegação.
+- **Segurança:** não armazenar senhas ou informações confidenciais, pois os dados também podem ser acessados por scripts executados na mesma origem.
+
+### Cookies
+
+Os `cookies` permitem armazenar pequenas informações no navegador, que podem ser enviadas automaticamente ao servidor nas requisições HTTP.
+
+- **Definição:** pequenos dados enviados pelo servidor e armazenados pelo navegador, utilizados principalmente para gerenciamento de sessões e preferências.
+- **O que é adequado armazenar?** Preferências simples e identificadores de sessão, quando configurados adequadamente.
+- **Segurança:** não armazenar senhas ou informações confidenciais diretamente. Cookies utilizados em sessões devem utilizar configurações de segurança, como `HttpOnly`, `Secure` e `SameSite`.
