@@ -41,14 +41,16 @@ element.addEventListener("event", callback);
 - **`focus`:** quando um elemento recebe foco.
 - **`blur`:** quando um elemento perde o foco.
 
-### Exemplo
+### onclick
+
+A propriedade **`onclick`** permite definir uma função que será executada quando um elemento receber um evento de clique.
 
 ```javascript
 const button = document.querySelector("button");
 
-button.addEventListener("click", () => {
+button.onclick = () => {
   console.log("Botão clicado!");
-});
+};
 ```
 
 ## Atributos
@@ -91,43 +93,54 @@ box.classList.toggle("visible");
 box.classList.contains("visible");
 ```
 
-## Áudio
+## Manipulação de elementos
 
-O objeto **`Audio`** permite controlar a reprodução de arquivos de áudio por meio do JavaScript.
+Os métodos de manipulação permitem adicionar, inserir, substituir e copiar elementos na estrutura do DOM.
 
-- **`play()`:** inicia a reprodução do áudio.
-- **`pause()`:** pausa a reprodução do áudio.
-- **`currentTime`:** consulta ou altera o momento atual da reprodução, em segundos.
-- **`volume`:** consulta ou altera o volume, com valores entre `0` e `1`.
+- **`append()`:** adiciona elementos ou textos ao final dos filhos de um elemento.
+- **`appendChild()`:** adiciona um nó ao final dos filhos de um elemento.
+- **`prepend()`:** adiciona elementos ou textos no início dos filhos de um elemento.
+- **`insertBefore()`:** insere um novo nó antes de um nó de referência, dentro de um elemento pai.
+- **`insertAdjacentElement()`:** insere um elemento HTML em uma posição específica em relação ao elemento selecionado.
+- **`insertAdjacentHTML()`:** interpreta uma string como HTML e insere seu conteúdo na posição especificada.
+- **`insertAdjacentText()`:** insere um texto em uma posição específica em relação ao elemento selecionado.
+- **`replaceChild()`:** substitui um nó filho por outro.
+- **`cloneNode()`:** cria uma cópia de um nó, podendo incluir seus elementos filhos.
 
-### Exemplo
+### Posições do insertAdjacent
 
-```javascript
-const audio = new Audio("./audio/music.mp3");
-
-audio.play();
-audio.pause();
-
-audio.currentTime = 10;
-audio.volume = 0.5;
-```
-
-## Temporizadores
-
-Os métodos `setInterval()` e `clearInterval()` permitem executar e interromper uma função em intervalos de tempo definidos.
-
-- **`setInterval()`:** executa uma função repetidamente após intervalos de tempo definidos, em milissegundos.
-- **`clearInterval()`:** interrompe a execução de um intervalo criado com `setInterval()`.
+- **`beforebegin`:** antes do próprio elemento.
+- **`afterbegin`:** dentro do elemento, antes do primeiro filho.
+- **`beforeend`:** dentro do elemento, após o último filho.
+- **`afterend`:** depois do próprio elemento.
 
 ### Exemplo
 
 ```javascript
-const interval = setInterval(() => {
-  console.log("Executando a cada segundo");
-}, 1000);
+const container = document.querySelector(".container");
 
-// Interrompe o intervalo
-clearInterval(interval);
+const newElement = document.createElement("p");
+newElement.textContent = "Novo elemento";
+
+// Adicionar elementos
+container.append(newElement);
+container.prepend("Texto inicial");
+
+// Inserir antes de um elemento
+const reference = container.lastElementChild;
+container.insertBefore(newElement, reference);
+
+// Inserir conteúdo em posições específicas
+container.insertAdjacentElement("beforeend", newElement);
+container.insertAdjacentHTML("beforeend", "<span>Texto HTML</span>");
+container.insertAdjacentText("beforeend", "Texto simples");
+
+// Substituir um elemento
+const replacement = document.createElement("h2");
+container.replaceChild(replacement, newElement);
+
+// Clonar um elemento
+const clone = container.cloneNode(true);
 ```
 
 ## Navegação entre elementos
@@ -149,6 +162,45 @@ const children = parent.childNodes;
 
 const nextElement = element.nextElementSibling;
 const previousElement = element.previousElementSibling;
+```
+
+## Temporizadores
+
+Os métodos `setInterval()` e `clearInterval()` permitem executar e interromper uma função em intervalos de tempo definidos.
+
+- **`setInterval()`:** executa uma função repetidamente após intervalos de tempo definidos, em milissegundos.
+- **`clearInterval()`:** interrompe a execução de um intervalo criado com `setInterval()`.
+
+### Exemplo
+
+```javascript
+const interval = setInterval(() => {
+  console.log("Executando a cada segundo");
+}, 1000);
+
+// Interrompe o intervalo
+clearInterval(interval);
+```
+
+## Áudio
+
+O objeto **`Audio`** permite controlar a reprodução de arquivos de áudio por meio do JavaScript.
+
+- **`play()`:** inicia a reprodução do áudio.
+- **`pause()`:** pausa a reprodução do áudio.
+- **`currentTime`:** consulta ou altera o momento atual da reprodução, em segundos.
+- **`volume`:** consulta ou altera o volume, com valores entre `0` e `1`.
+
+### Exemplo
+
+```javascript
+const audio = new Audio("./audio/music.mp3");
+
+audio.play();
+audio.pause();
+
+audio.currentTime = 10;
+audio.volume = 0.5;
 ```
 
 ## Armazenamento no navegador
@@ -173,8 +225,47 @@ O `sessionStorage` permite armazenar dados temporariamente durante uma sessão d
 
 ### Cookies
 
-Os `cookies` permitem armazenar pequenas informações no navegador, que podem ser enviadas automaticamente ao servidor nas requisições HTTP.
+Os `cookies` permitem armazenar pequenas informações no navegador, que podem ser enviadas automaticamente ao servidor nas requisições HTTP, conforme suas configurações.
 
-- **Definição:** pequenos dados enviados pelo servidor e armazenados pelo navegador, utilizados principalmente para gerenciamento de sessões e preferências.
+- **Definição:** pequenos dados armazenados pelo navegador, utilizados principalmente para gerenciamento de sessões e preferências.
 - **O que é adequado armazenar?** Preferências simples e identificadores de sessão, quando configurados adequadamente.
 - **Segurança:** não armazenar senhas ou informações confidenciais diretamente. Cookies utilizados em sessões devem utilizar configurações de segurança, como `HttpOnly`, `Secure` e `SameSite`.
+
+## Depuração
+
+A declaração **`debugger`** permite interromper a execução do código em determinado ponto, quando as ferramentas de depuração do navegador estão disponíveis.
+
+### Exemplo
+
+```javascript
+const number = 10;
+
+debugger;
+
+console.log(number);
+```
+
+## Eventos personalizados
+
+O construtor **`CustomEvent()`** permite criar eventos personalizados, possibilitando definir um nome e transmitir informações adicionais por meio da propriedade `detail`.
+
+O método **`dispatchEvent()`** dispara um evento manualmente, executando os listeners registrados para aquele evento.
+
+### Exemplo
+
+```javascript
+const button = document.querySelector("button");
+
+// Escutar o evento personalizado
+button.addEventListener("customClick", (event) => {
+  console.log(event.detail);
+});
+
+// Criar um evento personalizado
+const customEvent = new CustomEvent("customClick", {
+  detail: "Evento personalizado executado!",
+});
+
+// Disparar o evento
+button.dispatchEvent(customEvent);
+```
